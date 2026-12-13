@@ -226,8 +226,8 @@ kingdom,power,wins,losses      (current snapshot fine, per cycle better)
 Vienna. Updated 2026-12-13: pulls K14's matches from the Kingshot.net API (at most 20
 paced requests), reports any new opponent and its pool, scores the KvK 22 prediction
 (opponent in K1 to K417, not K61 or K163), and still checks the optimizer bulletin for
-new alignment announcements. Push notifications on. **Disabled, and Alex wants it kept off** (confirmed
-2026-12-13.
+new alignment announcements. Push notifications on. **Disabled, and Alex wants it kept off**
+(confirmed 2026-12-13).
 
 ### Published artifact
 
