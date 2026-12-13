@@ -249,9 +249,10 @@ The predictor is live at **https://claude.ai/artifact/CNKrSNyXMwdBZcTVJqbi8e**
 you must pass that URL explicitly, and read the artifact first, or you will create a
 duplicate.
 
-Build step: `web/predictor_tpl.html` contains a `/*DATA*/` marker. Inline
-`data/groups.json` as `const KVK_DATA = {...};` at that marker to produce
-`web/predictor.html`.
+Since 2026-12-13 `web/predictor.html` is standalone and loads `forecast.json`,
+`backtest.json` and `history.json` from `data/model/`, published beside it as
+artifact files. Rebuild with `python3 scripts/model.py 8`, then republish with
+those three files. `web/predictor_tpl.html` is the old version, kept for reference.
 
 ### Bug report, unsent
 
@@ -344,6 +345,8 @@ data/kingshotnet/             API pull, GITIGNORED, re-pullable
 scripts/fetch_mightpulse.py   per-kingdom power snapshot (MightPulse, needs key via proxy)
 scripts/power_tests.py        power vs pairing tests and backtest
 data/mightpulse/              power snapshots, GITIGNORED
+scripts/model.py              walk-forward opponent probabilities, backtest KvK 8+, KvK 22 forecast
+data/model/                   model outputs (backtest, history, forecast), GITIGNORED
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring
 ```

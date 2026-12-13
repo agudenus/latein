@@ -245,3 +245,51 @@ pairing signal beyond the pool.
 **Clean test.** The snapshot predates the KvK 22 pairings. Take a second
 snapshot as close to matchmaking as possible (around 2026-12-25/26), then
 score KvK 22. A composite score fit belongs after that.
+
+---
+
+## Update 2026-12-13: walk-forward opponent model and backtest
+
+`scripts/model.py` gives every kingdom a probability for every possible opponent
+in a KvK, then backtests that on KvK 8 to 21. Each KvK is predicted only from the
+KvKs before it. Its own pairings are never used to make its prediction.
+
+**Model.** P(j | i) is proportional to P(i and j share a pool) times a similarity
+kernel, with the 2 previous opponents set to zero (cooldown).
+- Pool part: unit edges come from the cuts of the previous 3 KvKs, minus published
+  merges in force at that date. Each edge's chance of being open is learned from
+  earlier KvKs, conditioned on whether the edge below it was open last KvK (the
+  shift rule). The bottom edge after K115 has its own base rate (0.65 now).
+  Kingdoms new to KvK enter as one batch with a single possible split where they
+  meet the roster. An earlier version put a split between every pair of newcomers,
+  which gave each of them a fake 25% favourite. Fixed.
+- Kernel: uniform, battle record (Gaussian on smoothed win rate) or top 100 power
+  (Gaussian on log power). Width fitted by likelihood on the 3 previous KvKs. A 2%
+  uniform floor keeps every pool member possible.
+
+**Backtest, top 10 accuracy (real opponent inside the model's top 10):**
+
+| KvK | Uniform | Record | Power |
+|---|---|---|---|
+| 8 to 15 (mean) | about 11% | about 14% | about 12% |
+| 16 to 20 (mean) | about 9% | about 11% | about 14% |
+| 21 | 8.8% | 11.5% | 23.4% |
+
+- Record is leak free and beats uniform by about a quarter in every KvK.
+- **Power has a leak.** The only power data is today's snapshot. It is close to
+  KvK 21's matchmaking and far from KvK 8's, which is exactly the pattern above:
+  no gain on old KvKs, a big gain on KvK 21. Its true strength is only measurable
+  from KvK 22 on, with a snapshot taken before matchmaking.
+- Top 1 accuracy is 1 to 4%. Even the best single guess is wrong about 96% of the
+  time, so the honest output is a shortlist with probabilities, not a name.
+
+**Calibration.** No pair gets more than about 2.5%. Stated chances are slightly
+cautious at the top: pairs stated around 1.2% came true about 2% of the time.
+There are no confident false positives, because the model never makes a
+confident call.
+
+**Files.** `data/model/backtest.json` (per KvK and model: accuracy, calibration
+bins, false positives at thresholds), `history.json` (KvK 16 to 21, every
+kingdom's top 10 against its real opponent), `forecast.json` (KvK 22, top 25 per
+kingdom with pool chance). All gitignored. Run `python3 scripts/model.py 8`,
+about 20 minutes. The predictor page `web/predictor.html` reads these three files.
