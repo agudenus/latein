@@ -4,7 +4,9 @@ Reverse engineering how the mobile game **Kingshot** pairs kingdoms in its
 **Kingdom of Power** (KvK) event, and building a tool that predicts who a given
 kingdom will face next.
 
-Project owner: **Alex**, plays **Kingdom 377**, which sits in group **K236 to K417**.
+Project owner: **Alex**, now plays **Kingdom 14** (since 2026-12), unit **K1 to K115**.
+He played **Kingdom 377** (unit K236 to K417) before. Older sections and the KvK 19
+predictions refer to K377.
 
 Context handed over from a Claude (Cowork) session on 2026-09-19. Everything below
 is established, not speculation, unless explicitly flagged.
