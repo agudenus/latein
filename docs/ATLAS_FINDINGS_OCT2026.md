@@ -117,3 +117,49 @@ opponent had about a 60% chance.
 2. **Power.** The top 100 power snapshot, if it is still coming, is the only
    way to tell power sorting apart from record sorting.
 3. Republish the predictor after 1, with pool uncertainty shown.
+
+---
+
+# Update 2026-12-13: Kingshot.net public API, KvK 20 and 21
+
+**Source.** Kingshot.net publishes a read-only API on its developer docs page
+(no key, rate limited per IP, `https://kingshot.net/api`). Its robots.txt
+disallows `/api/` for crawlers, but the docs page explicitly invites
+programmatic use, so a paced pull is fine. `scripts/fetch_kingshotnet.py`
+pulled all 14,255 matches (143 requests at 1 per second) into
+`data/kingshotnet/` (gitignored, re-pullable). `scripts/ingest_kingshotnet.py`
+writes the same `data/matchups.csv` format as the Atlas ingest, so every
+analysis script runs unchanged. To refresh after a KvK, run
+`python3 scripts/fetch_kingshotnet.py <season>`, then the ingest.
+
+**Cross-check.** The pools derived from the API are identical to the
+Atlas-derived pools for all 19 KvKs. The two sources agree, and the API
+also has KvK 20 (2026-11-07) and 21 (2026-12-05). Pairings appear about 6
+days before the season date. Clean data: 2,508 kingdoms, 104 byes, no
+duplicates, no one-sided matches.
+
+**Results with KvK 20 and 21 added.**
+- Rematch gap still at least 3, now across 390 rematches.
+- Record sorting stable at r = +0.33 (10,351 pairings).
+- The record-only backtest is unchanged in strength: top 5 accuracy 6.6%
+  against 5.1% uniform.
+- Persistent neighbours (`scripts/neighbour_persistence.py`): a kingdom's
+  opponent has met its previous opponent within the last 4 KvKs in 3.2% of
+  cases, against 1.6% for a random pool member. Opponents come from a
+  persistent strength neighbourhood, but weakly. This fits sorting by a
+  slow hidden score such as power.
+
+**K377.**
+
+| KvK | Pool | Opponent | Result (prep, battle) |
+|---|---|---|---|
+| 19 | K116 to K417 | K273 | L, L |
+| 20 | K236 to K587 | K271 | L, L |
+| 21 | K1 to K417 | K269 | W, W |
+
+Pools for unit K236 to K417 over KvK 15 to 21: joined lower neighbours 4
+times, upper neighbours 3 times (both in KvK 16), alone once (KvK 18). Three
+straight opponents in K269 to K273 is striking, but one kingdom's sequence
+proves nothing. The persistence test above is the population-level version.
+
+**Still open:** the pool rotation rule (now 9 cycles of evidence) and power.

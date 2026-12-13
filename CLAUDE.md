@@ -17,6 +17,13 @@ is established, not speculation, unless explicitly flagged.
 > weakly sorted by battle record (r = +0.34). The rematch gap is at least 3 KvKs,
 > confirmed. The optimizer opponent lists show the **first 10 KvKs**. They were
 > never frozen at KvK 16. The Atlas raw data is gitignored because the repo is public.
+>
+> **UPDATE 2026-12-13.** Primary match source is now the **Kingshot.net public API**
+> (developer docs page, no key, rate limited). `scripts/fetch_kingshotnet.py` then
+> `scripts/ingest_kingshotnet.py` rebuild `data/matchups.csv` (KvK 1 to 21) in a few
+> minutes. It agrees exactly with Atlas on KvK 1 to 19. Pace requests at 1 per second
+> and pull only new seasons after the first full pull. See the update section of
+> `docs/ATLAS_FINDINGS_OCT2026.md`. The section 4 claim that kingshot.net is unusable is obsolete.
 
 ---
 
@@ -311,6 +318,10 @@ data/atlas/                   raw Atlas export, GITIGNORED (admin data, public r
 data/matchups.csv             normalised matchups, GITIGNORED
 data/pools_by_kvk.json        real pools per KvK derived from matchups
 scripts/ingest_atlas.py       raw export -> data/matchups.csv
+scripts/fetch_kingshotnet.py  pull matches from the Kingshot.net API (paced)
+scripts/ingest_kingshotnet.py API pull -> data/matchups.csv (preferred source)
+scripts/neighbour_persistence.py  persistent strength neighbourhood test
+data/kingshotnet/             API pull, GITIGNORED, re-pullable
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring
 ```
