@@ -163,3 +163,50 @@ straight opponents in K269 to K273 is striking, but one kingdom's sequence
 proves nothing. The persistence test above is the population-level version.
 
 **Still open:** the pool rotation rule (now 9 cycles of evidence) and power.
+
+---
+
+# Update 2026-12-13: the pool rotation rule
+
+**The open/cut pattern between neighbouring units moves up one unit every
+KvK.** Write each KvK's state of the edges after K115, 235, 417, 587, 758,
+927, 1086, 1221, 1331, 1426, 1558 as a string (o = the two units are pooled,
+| = cut):
+
+```
+KvK 15: oo|o||o|o||
+KvK 16: |oo|o||o|o|
+KvK 17: ||oo||||o|o
+KvK 18: o||oo||||o|
+KvK 19: |o||oo||||o
+KvK 20: o|o||oo||||
+KvK 21: oo|o||oo|||
+```
+
+Each line is the previous one shifted right by one, with a new state at the
+left. Over KvK 16 to 21 that is **59 of 60 edges** correct. The one miss
+(KvK 17, edge 927) is the 2026-07-29 merge of 759-846 with 847-927. The open
+state had shifted onto the finer edge 846, which the merge removed, so 927
+inherited a cut. So the full rule is: shift by one unit, then delete merged
+edges. If the edge one unit below was open last KvK, this edge is open 89%
+of the time across KvK 13 to 21, and 4% if it was cut.
+
+Because each old unit is roughly one month of kingdom launches, shifting the
+pattern up one unit per 28 days means that **whether two neighbouring units
+are pooled depends on their age**. A given age gap pattern travels down the
+cohorts over time.
+
+**Unknowns.**
+1. **The bottom bit.** A new state enters at the oldest edge (after K115)
+   each KvK, and nothing found so far predicts it: open in 4 of the last 7
+   KvKs (o | | o | o o for KvK 15 to 21). Parity is ruled out, since every
+   odd pool just gives 1 bye. No size cap fits. This is exactly the edge
+   that decides K14's pool.
+2. **Young region (K1559+).** Units there merge at the frontier roughly
+   monthly without a published date since 2026-09-23, so the unit list is
+   uncertain and the rule is untested there.
+3. **Before KvK 16.** The unpublished ranges were split into finer, unknown
+   units, so the rule cannot be checked that far back
+   (`scripts/pool_shift.py` is the exploratory attempt).
+
+**KvK 22 prediction** is pre-registered in `predictions/kvk22_pools.md`.

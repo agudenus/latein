@@ -26,6 +26,12 @@ is established, not speculation, unless explicitly flagged.
 > minutes. It agrees exactly with Atlas on KvK 1 to 19. Pace requests at 1 per second
 > and pull only new seasons after the first full pull. See the update section of
 > `docs/ATLAS_FINDINGS_OCT2026.md`. The section 4 claim that kingshot.net is unusable is obsolete.
+>
+> **POOL RULE FOUND 2026-12-13.** The open/cut pattern between neighbouring units
+> **shifts up one unit per KvK** (59/60 edges, KvK 16 to 21, the one miss explained by a
+> merge). Rule: shift, then delete merged edges. Unknown: the new state entering at the
+> bottom edge (after K115, decides K14's pool) and the young region (unpublished units).
+> `scripts/predict_pools.py`, KvK 22 prediction in `predictions/kvk22_pools.md`.
 
 ---
 
@@ -325,6 +331,8 @@ scripts/ingest_atlas.py       raw export -> data/matchups.csv
 scripts/fetch_kingshotnet.py  pull matches from the Kingshot.net API (paced)
 scripts/ingest_kingshotnet.py API pull -> data/matchups.csv (preferred source)
 scripts/neighbour_persistence.py  persistent strength neighbourhood test
+scripts/predict_pools.py      pool shift rule on old units + next KvK pool prediction
+scripts/pool_shift.py         exploratory shift test with inferred units (unreliable pre KvK 17)
 data/kingshotnet/             API pull, GITIGNORED, re-pullable
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring
