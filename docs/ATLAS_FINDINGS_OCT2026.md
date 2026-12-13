@@ -210,3 +210,38 @@ cohorts over time.
    (`scripts/pool_shift.py` is the exploratory attempt).
 
 **KvK 22 prediction** is pre-registered in `predictions/kvk22_pools.md`.
+
+---
+
+# Update 2026-12-13: power data (MightPulse API)
+
+**Source.** MightPulse (`https://api.mightpulse.com/v1`) is an authenticated
+public API for Kingshot stats. The key comes from a Discord login and is
+stored as an environment network secret for api.mightpulse.com, never in
+code. Free tier: 60 requests per minute, 5,000 per day. `/v1/kingdoms`
+lists all 2,675 kingdoms at 96 per page with every stat, so
+`scripts/fetch_mightpulse.py` takes a full snapshot in 28 requests. Only
+kingdom totals are kept, no player names (`data/mightpulse/`, gitignored).
+`gov_power` equals the Gov power board total, i.e. **the top 100 players'
+power**. There is no history, current state only (at most 1 hour old). KvK
+matchups need the paid tier, but Kingshot.net covers those.
+
+**Result (`scripts/power_tests.py`).** Top 100 power sorts pairings inside a
+pool far more strongly than record:
+
+| KvK | Pair r, log top 100 power (pool null) | Top 5 / top 10 by power | Top 5 / top 10 by record | Uniform top 5 |
+|---|---|---|---|---|
+| 19 | +0.90 (+0.73) | 8.9% / 18.4% | 6.8% / 12.4% | 5.1% |
+| 20 | +0.90 (+0.76) | 8.2% / 15.4% | 6.3% / 13.0% | 4.7% |
+| 21 | +0.98 (+0.80) | 14.4% / 25.3% | 6.4% / 12.4% | 4.8% |
+
+The signal is strongest for the most recent KvK, as expected when the
+snapshot is newer than the pairing. KvK 21 partners have a median power
+rank gap of 8% of the pool, against 29% for random. So pairing is close in
+power but not adjacent. That fits a noisy sort, or a composite score
+(power plus record plus activity). Activity (`active_7d`) shows no
+pairing signal beyond the pool.
+
+**Clean test.** The snapshot predates the KvK 22 pairings. Take a second
+snapshot as close to matchmaking as possible (around 2026-12-25/26), then
+score KvK 22. A composite score fit belongs after that.

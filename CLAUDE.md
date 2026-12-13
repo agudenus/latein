@@ -32,6 +32,13 @@ is established, not speculation, unless explicitly flagged.
 > merge). Rule: shift, then delete merged edges. Unknown: the new state entering at the
 > bottom edge (after K115, decides K14's pool) and the young region (unpublished units).
 > `scripts/predict_pools.py`, KvK 22 prediction in `predictions/kvk22_pools.md`.
+>
+> **POWER DATA 2026-12-13.** MightPulse API (key as an environment network secret for
+> api.mightpulse.com, never in code) gives top 100 power (`gov_power`) for all kingdoms
+> in 28 requests via `scripts/fetch_mightpulse.py`. Current snapshot only, no history.
+> Top 100 power sorts pairings inside a pool (KvK 21 pair r = +0.98 vs pool null +0.80,
+> top 10 accuracy 25% vs 10% uniform). Battle record is weaker. Take a snapshot just
+> before each matchmaking. See `scripts/power_tests.py` and the docs update.
 
 ---
 
@@ -334,6 +341,9 @@ scripts/neighbour_persistence.py  persistent strength neighbourhood test
 scripts/predict_pools.py      pool shift rule on old units + next KvK pool prediction
 scripts/pool_shift.py         exploratory shift test with inferred units (unreliable pre KvK 17)
 data/kingshotnet/             API pull, GITIGNORED, re-pullable
+scripts/fetch_mightpulse.py   per-kingdom power snapshot (MightPulse, needs key via proxy)
+scripts/power_tests.py        power vs pairing tests and backtest
+data/mightpulse/              power snapshots, GITIGNORED
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring
 ```

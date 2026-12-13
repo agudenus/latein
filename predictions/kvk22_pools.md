@@ -23,3 +23,19 @@ coin flip leaning open. K61 and K163 are excluded by the rematch cooldown.
 For **K377** (old kingdom): K116 to K587 or K1 to K587.
 
 Scoring: 10 edge predictions, plus the bottom edge as an observation.
+
+## Added 2026-12-13: power shortlist for K14
+
+From the MightPulse snapshot `kingdoms_2026-12-13T1944Z` (top 100 power,
+`gov_power`). K14 is 81.7B, rank 3 of 115 in K1 to K115 and rank 10 of 587
+in K1 to K587. Inside a pool, opponents sit close in top 100 power (KvK 21:
+median rank gap 8% of the pool, against 29% for random). Nearest candidates,
+K61 and K163 excluded:
+
+| Pool case | Nearest by top 100 power |
+|---|---|
+| K1 to K115 (bottom edge cut) | K30, K94, K57, K80, K64, K88, K77, K112 |
+| K1 to K587 (bottom edge open) | K125, K172, K407, K231, K524, K321, K417, K30 |
+
+Scoring: whether K14's opponent is in the matching list, and its rank by
+power closeness among all pool candidates.
