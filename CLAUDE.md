@@ -222,10 +222,12 @@ kingdom,power,wins,losses      (current snapshot fine, per cycle better)
 
 ### Scheduled task
 
-`trig_01Y6wxbN4gBL7NmRfxsa3BYd`, "Kingshot KvK bulletin check". Runs weekly, Mondays
-06:00 UTC (08:00 Austria). Checks four things: new alignment announcements against the
-K1559-1670 prediction, latest KvK number and dataset size, whether the frozen opponent
-lists have unfrozen, and anything else notable. Push notifications on.
+`trig_01Y6wxbN4gBL7NmRfxsa3BYd`, "Kingshot KvK weekly check (K14)". Mondays 08:00
+Vienna. Updated 2026-12-13: pulls K14's matches from the Kingshot.net API (at most 20
+paced requests), reports any new opponent and its pool, scores the KvK 22 prediction
+(opponent in K1 to K417, not K61 or K163), and still checks the optimizer bulletin for
+new alignment announcements. Push notifications on. Was found **disabled** on
+2026-12-13.
 
 ### Published artifact
 
