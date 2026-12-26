@@ -293,3 +293,27 @@ bins, false positives at thresholds), `history.json` (KvK 16 to 21, every
 kingdom's top 10 against its real opponent), `forecast.json` (KvK 22, top 25 per
 kingdom with pool chance). All gitignored. Run `python3 scripts/model.py 8`,
 about 20 minutes. The predictor page `web/predictor.html` reads these three files.
+
+## Update 2026-12-26: model v2 and the accuracy ceiling
+
+Goal asked for: over 50% chance of naming the right kingdom. **Not reachable with
+the data available.** Evidence:
+
+- KvK 21 with the true pools given and power known afterwards: top 1 is 4.2%, top 10
+  23.8%. Eight features fitted on KvK 21 itself: top 1 3.6%, top 10 25.3%.
+- Real partners sit a median 7 to 8% of the pool apart in power rank. 13 days of power
+  drift moves a kingdom by only about 0.5%, so stale data does not explain the slack.
+- No fixed power brackets found. Residual power offset to the opponent barely carries
+  over from KvK to KvK (r at most 0.10 into KvK 21). Record and streak: r about 0.1.
+- Tightness varies by KvK (power width 0.22, 0.27, 0.10 for KvK 19, 20, 21), so the KvK 21
+  jump is probably not just snapshot freshness as assumed earlier.
+
+What v2 fixed: v1 learned shift rates over all history and ended near 0.48 whatever
+the edge below did, so the shift rule was unused. v2 uses the 3 latest KvKs, old and
+young kingdoms apart, and blends widths. Log loss (power) KvK 19/20/21: 5.72/5.76/5.61
+to 5.52/5.40/5.06. Top 10 is unchanged (15.7/14.4/23.6%). The 50% shortlist
+(smallest set the model gives half the probability) held the real opponent 60 to 79%
+of the time in KvK 19 to 21, with a median of 73 to 128 names.
+
+Design choices were made while looking at KvK 17 to 21, so KvK 22 is the first clean test.
+Scripts: `ceiling_tests.py`, `hidden_rule_tests.py`, `kernel_tests.py`, `model.py`.

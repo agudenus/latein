@@ -346,6 +346,7 @@ scripts/fetch_mightpulse.py   per-kingdom power snapshot (MightPulse, needs key 
 scripts/power_tests.py        power vs pairing tests and backtest
 data/mightpulse/              power snapshots, GITIGNORED
 scripts/model.py              walk-forward opponent probabilities, backtest KvK 8+, KvK 22 forecast
+scripts/ceiling_tests.py, hidden_rule_tests.py, kernel_tests.py  why top 1 caps near 4% (docs, 2026-12-26)
 data/model/                   model outputs (backtest, history, forecast), GITIGNORED
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring

@@ -93,6 +93,7 @@ svg text{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink-2);paint-order:stro
     <div class="figs" id="figs"></div>
     <h3>How to read it</h3>
     <p class="muted">Each bar is the chance that kingdom is the opponent. The pool column is the chance the two kingdoms are in the same matchmaking pool at all. Inside a pool, closer top 100 power means a higher chance. The last two opponents are excluded by the rematch cooldown.</p>
+    <p class="note" id="shortNote"></p>
     <p class="note warn" id="leakNote"></p>
   </div>
 </div>
@@ -179,8 +180,10 @@ function renderDraw() {
     [pct(top[0] ? top[0][1] : 0), 'Most likely single opponent'],
     [pct(cum5, 0), 'Chance the opponent is in the top 5'],
     [pct(cum25, 0), `Covered by the top ${top.length}`],
+    [(d.short || []).length, 'Names needed for a 50% chance'],
     [pw, 'Top 100 power']
   ].map(([n, l]) => `<div><div class="fig-n">${esc(n)}</div><div class="fig-l">${esc(l)}</div></div>`).join('');
+  $('shortNote').textContent = (d.short || []).length ? `50% shortlist, most likely first: ${d.short.map(k => 'K' + k).join(', ')}.` : '';
 }
 
 function lineChart() {
@@ -243,8 +246,8 @@ function calChart(vs) {
 function accTable() {
   const model = $('modelSel').value;
   const vs = Object.keys(B).map(Number).sort((a, b) => a - b);
-  $('accTable').innerHTML = '<thead><tr><th>KvK</th><th>Pairs</th><th>Top 1</th><th>Top 5</th><th>Top 10</th><th>Uniform top 5</th></tr></thead><tbody>' +
-    vs.filter(v => B[v][model]).map(v => { const d = B[v][model]; return `<tr><td>${v}</td><td>${d.n}</td><td>${pct(d.top1)}</td><td>${pct(d.top5)}</td><td>${pct(d.top10)}</td><td>${pct(B[v].uniform ? B[v].uniform.top5 : null)}</td></tr>`; }).join('') + '</tbody>';
+  $('accTable').innerHTML = '<thead><tr><th>KvK</th><th>Pairs</th><th>Top 1</th><th>Top 5</th><th>Top 10</th><th>Random 5</th><th>50% list</th><th>List hit</th></tr></thead><tbody>' +
+    vs.filter(v => B[v][model]).map(v => { const d = B[v][model]; return `<tr><td>${v}</td><td>${d.n}</td><td>${pct(d.top1)}</td><td>${pct(d.top5)}</td><td>${pct(d.top10)}</td><td>${pct(B[v].uniform ? B[v].uniform.top5 : null)}</td><td>${d.shortlist50 ? Math.round(d.shortlist50.size) : '–'}</td><td>${d.shortlist50 ? pct(d.shortlist50.hit, 0) : '–'}</td></tr>`; }).join('') + '</tbody>';
 }
 
 function fpTable(vs) {
