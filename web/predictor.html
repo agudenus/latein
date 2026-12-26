@@ -282,7 +282,7 @@ function renderPower() {
   if (!PW) return;
   const a = +$('powA').value || 1, b = +$('powB').value || 3000, n = PW.snapshots.length;
   const rows = PW.rows.filter(r => r[0] >= a && r[0] <= b && r[n] != null).sort((x, y) => y[n] - x[n]);
-  $('powTable').innerHTML = '<thead><tr><th>Rank</th><th>Kingdom</th>' + PW.snapshots.map(t => `<th>${esc(t.slice(5, 10))}</th>`).join('') + `<th>Wins</th><th>Losses</th><th>KvK ${esc(PW.last_kvk)} opponent</th></tr></thead><tbody>` +
+  $('powTable').innerHTML = '<thead><tr><th>Rank</th><th>Kingdom</th>' + PW.snapshots.map(t => `<th>${esc(t.slice(5, 10) + ' ' + t.slice(11, 13) + 'h')}</th>`).join('') + `<th>Wins</th><th>Losses</th><th>KvK ${esc(PW.last_kvk)} opponent</th></tr></thead><tbody>` +
     rows.map((r, i) => `<tr class="${r[0] === kid ? 'real' : ''}"><td>${i + 1}</td><td>K${esc(r[0])}</td>` + r.slice(1, n + 1).map(v => `<td>${v == null ? '–' : v.toFixed(1)}</td>`).join('') + `<td>${esc(r[n + 1])}</td><td>${esc(r[n + 2])}</td><td>${r[n + 3] ? 'K' + esc(r[n + 3]) : '–'}</td></tr>`).join('') + '</tbody>';
   const me = rows.findIndex(r => r[0] === kid);
   $('powNote').textContent = `${rows.length} kingdoms. ` + (me >= 0 ? `K${kid} is number ${me + 1} with ${rows[me][n].toFixed(1)}B.` : `K${kid} is outside this range.`);
