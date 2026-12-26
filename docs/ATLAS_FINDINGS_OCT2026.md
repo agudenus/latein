@@ -317,3 +317,26 @@ of the time in KvK 19 to 21, with a median of 73 to 128 names.
 
 Design choices were made while looking at KvK 17 to 21, so KvK 22 is the first clean test.
 Scripts: `ceiling_tests.py`, `hidden_rule_tests.py`, `kernel_tests.py`, `model.py`.
+
+## Update 2026-12-26 (2): the likely algorithm
+
+`algorithm_tests.py` simulates five simple matchmakers on the KvK 21 pools, one fitted
+parameter each. Only one reproduces the real draw: **sort the pool by a score close to
+top 100 power, then pair neighbours**. Fit error 0.36 against 0.33 expected from chance.
+Random within a power band 1.23, equal brackets 1.25, random among nearest 2.5 to 2.8.
+The score differs from our measured power by about 7% per kingdom. The weakest fifth of
+each pool fits less well than the rest.
+
+What the 7% is (`score_components.py`, `score_correction.py`, power removed from features first):
+- More past wins goes with a weaker partner-relative power, so wins act as a small bonus.
+  Consistent in KvK 19, 20, 21 (r -0.17, -0.26, -0.16). Matches the Matchmaking Points
+  description from Whiteout Survival (power, record, activity).
+- KvK 21 also shows blur from the 13 Dec snapshot being taken after the battle (7 day power
+  gain r -0.46, absent in KvK 19 and 20). **This corrects the ceiling section above**, which said
+  stale data does not explain the slack. It explains part of it. Correcting for everything moves
+  the median rank of the real opponent from 31 to 22 and top 10 from 22% to 28% with true pools,
+  top 1 stays near 3 to 4%.
+- The rest is unexplained. KvK 22 is the first draw with power saved before it.
+
+`build_archive.py` saves power and all matches to data/archive/ (gitignored) and they are stored
+as private files of the Kingdom Draw artifact.

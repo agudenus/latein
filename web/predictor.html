@@ -98,6 +98,16 @@ svg text{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink-2);paint-order:stro
   </div>
 </div>
 
+<section id="powSec" hidden>
+  <h2>Saved kingdom power</h2>
+  <p class="sub">Top 100 power in billions from every saved snapshot, ranked inside the chosen range. K1 to K587 is the widest pool K14 is predicted to be in for KvK 22.</p>
+  <div class="card">
+    <div class="pick" style="margin-bottom:12px"><label for="powA">From<input id="powA" type="number" min="1" max="3000" value="1" inputmode="numeric"></label><label for="powB">To<input id="powB" type="number" min="1" max="3000" value="587" inputmode="numeric"></label></div>
+    <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="powTable"></table></div>
+    <p class="muted" style="margin-top:12px" id="powNote"></p>
+  </div>
+</section>
+
 <section id="testSec" hidden>
   <h2 id="testTitle">Backtest on past KvKs</h2>
   <p class="sub">Every past KvK was predicted using only the KvKs before it: the pool rule, battle records and cooldowns known at that time. The real pairings of that KvK were never used to make its own prediction.</p>
@@ -267,6 +277,17 @@ function fpTable(vs) {
     rows.map(([th, f, fp]) => `<tr><td>≥ ${(th * 100).toFixed(2).replace(/0$/, '')}%</td><td>${f}</td><td>${f - fp}</td><td>${fp}</td><td>${f ? pct(fp / f, 0) : '–'}</td></tr>`).join('') + '</tbody>';
 }
 
+let PW = null;
+function renderPower() {
+  if (!PW) return;
+  const a = +$('powA').value || 1, b = +$('powB').value || 3000, n = PW.snapshots.length;
+  const rows = PW.rows.filter(r => r[0] >= a && r[0] <= b && r[n] != null).sort((x, y) => y[n] - x[n]);
+  $('powTable').innerHTML = '<thead><tr><th>Rank</th><th>Kingdom</th>' + PW.snapshots.map(t => `<th>${esc(t.slice(5, 10))}</th>`).join('') + `<th>Wins</th><th>Losses</th><th>KvK ${esc(PW.last_kvk)} opponent</th></tr></thead><tbody>` +
+    rows.map((r, i) => `<tr class="${r[0] === kid ? 'real' : ''}"><td>${i + 1}</td><td>K${esc(r[0])}</td>` + r.slice(1, n + 1).map(v => `<td>${v == null ? '–' : v.toFixed(1)}</td>`).join('') + `<td>${esc(r[n + 1])}</td><td>${esc(r[n + 2])}</td><td>${r[n + 3] ? 'K' + esc(r[n + 3]) : '–'}</td></tr>`).join('') + '</tbody>';
+  const me = rows.findIndex(r => r[0] === kid);
+  $('powNote').textContent = `${rows.length} kingdoms. ` + (me >= 0 ? `K${kid} is number ${me + 1} with ${rows[me][n].toFixed(1)}B.` : `K${kid} is outside this range.`);
+}
+
 function renderHist() {
   if (!H) return;
   const v = $('kvkSel').value, d = H[v] && H[v][kid];
@@ -289,7 +310,7 @@ function renderHist() {
   $('histAll').textContent = `Across all ${all.length} kingdoms in KvK ${v}, the real opponent was in the model's top 10 for ${t10} (${pct(t10 / all.length, 0)}).`;
 }
 
-function renderAll() { renderDraw(); renderHist(); }
+function renderAll() { renderPower(); renderDraw(); renderHist(); }
 
 $('pickForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -299,6 +320,8 @@ $('pickForm').addEventListener('submit', e => {
 window.addEventListener('hashchange', () => { readHash(); renderAll(); });
 $('modelSel').addEventListener('change', accTable);
 $('kvkSel').addEventListener('change', renderHist);
+$('powA').addEventListener('change', renderPower);
+$('powB').addEventListener('change', renderPower);
 
 readHash();
 (async () => {
@@ -313,6 +336,7 @@ readHash();
     const vs = Object.keys(B).map(Number).sort((a, b) => a - b).filter(v => B[v].power);
     const calVs = vs.filter(v => v >= 16);
     lineChart(); calChart(calVs); accTable(); fpTable(calVs);
+    PW = await load('pool_power.json'); $('powSec').hidden = false; renderPower();
     H = await load('history.json');
     const hv = Object.keys(H).map(Number).sort((a, b) => b - a);
     $('kvkSel').innerHTML = hv.map(v => `<option value="${v}">${v}</option>`).join('');

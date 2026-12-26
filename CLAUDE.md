@@ -40,6 +40,10 @@ is established, not speculation, unless explicitly flagged.
 > top 10 accuracy 25% vs 10% uniform). Battle record is weaker. Take a snapshot just
 > before each matchmaking. See `scripts/power_tests.py` and the docs update.
 
+> **ALGORITHM 2026-12-26.** Best explanation: sort the pool by a score within about 7% of top 100
+> power, then pair neighbours. Past wins look like a small bonus in that score. See the last docs
+> update. KvK 22 is the first draw with a pre-draw power snapshot, so refit the score on it.
+
 ---
 
 ## 1. The model as it currently stands
@@ -252,7 +256,9 @@ duplicate.
 Since 2026-12-13 `web/predictor.html` is standalone and loads `forecast.json`,
 `backtest.json` and `history.json` from `data/model/`, published beside it as
 artifact files. Rebuild with `python3 scripts/model.py 8`, then republish with
-those three files. `web/predictor_tpl.html` is the old version, kept for reference.
+those three files plus everything in `data/archive/` (`scripts/build_archive.py`), which is also
+the durable private backup of power snapshots and matches. If local data is missing, read it back
+from the artifact. `web/predictor_tpl.html` is the old version, kept for reference.
 
 ### Bug report, unsent
 
@@ -347,6 +353,9 @@ scripts/power_tests.py        power vs pairing tests and backtest
 data/mightpulse/              power snapshots, GITIGNORED
 scripts/model.py              walk-forward opponent probabilities, backtest KvK 8+, KvK 22 forecast
 scripts/ceiling_tests.py, hidden_rule_tests.py, kernel_tests.py  why top 1 caps near 4% (docs, 2026-12-26)
+scripts/build_archive.py      saves power history, all matches, KvK 22+ pairs with pre-draw power
+data/archive/                 output of build_archive, GITIGNORED, backed up in the artifact
+scripts/algorithm_tests.py, score_components.py, score_correction.py  what the matchmaker does
 data/model/                   model outputs (backtest, history, forecast), GITIGNORED
 scripts/era_leak.py, derive_pools.py, pool_tests.py, backtest_record.py
 predictions/                  pre-registered predictions and scoring
