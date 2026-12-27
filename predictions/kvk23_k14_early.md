@@ -2,7 +2,7 @@
 
 Battle date 2027-01-30, pairings expected about 2027-01-24. Uses 26 December power, so
 register a final one from a fresh snapshot just before the draw.
-Pool: K1 to K115, or K1 to K235 (62%). Cooldown excludes K30 and K163.
+Pool: K1 to K115, or K1 to K235 (58%). Cooldown excludes K30 and K163.
 
 | Rank | Kingdom | Chance | Same pool |
 |---|---|---|---|
