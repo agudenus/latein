@@ -67,12 +67,10 @@ def kdate(v):
 
 
 def cuts(v):
-    p, out = P[v], set()
-    for i, (a, b) in enumerate(p[:-1]):
-        c, d = p[i + 1]
-        if b - a + 1 >= TINY and d - c + 1 >= TINY:
-            out.add(b)
-    return out
+    """Walls between real pools. A few neighbours pairing among themselves (tiny
+    pool) are skipped, so the wall next to them still counts."""
+    big = [q for q in P[v] if q[1] - q[0] + 1 >= TINY]
+    return {b for (_, b), _ in zip(big[:-1], big[1:])}
 
 
 def merged_by(v):
@@ -137,7 +135,7 @@ for v in sorted(m.kvk.unique()):
         WR[(v, k)] = (wins[k] + 1) / (games[k] + 2)
     for r in x.itertuples():
         OPP[r.kingdom][v] = r.opponent
-        if r.opponent:
+        if r.opponent and r.battle in ("W", "L"):  # unplayed battles do not count
             games[r.kingdom] += 1
             wins[r.kingdom] += r.battle == "W"
 

@@ -2,7 +2,7 @@
 """KvK 21: is the slack real, or blur from power lost and rebuilt after the battle?
 Correct log power by components fitted on half the pairs, rank opponents for the other half
 (true pools given). Post = known only after the battle, pre = knowable before the draw."""
-import json,glob,re
+import json,glob,re,sys
 import numpy as np,pandas as pd
 src=open("scripts/score_components.py").read().split("def cv(")[0];exec(src)
 S=[pd.read_csv(f).set_index("kid") for f in sorted(glob.glob("data/mightpulse/kingdoms_*.csv"))]
@@ -42,4 +42,4 @@ def run(v,sn):
                                 d=abs(q-q[a]);d[a]=9e9;rk.append((d<d[c]).sum());gp.append(d[c])
                         n+=1
         rk=np.array(rk);print(f"   {nm:22s} top1 {np.mean(rk<1):.1%} top5 {np.mean(rk<5):.1%} top10 {np.mean(rk<10):.1%} median rank {np.median(rk)+1:.0f} gap {np.median(gp):.3f}")
-run(21,0);run(21,1);run(20,0);run(19,0)
+for v,sn in [tuple(map(int,a.split(','))) for a in sys.argv[1:]] or [(22,-1),(21,0)]: run(v,sn)

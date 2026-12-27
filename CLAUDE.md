@@ -42,7 +42,11 @@ is established, not speculation, unless explicitly flagged.
 
 > **ALGORITHM 2026-12-26.** Best explanation: sort the pool by a score within about 7% of top 100
 > power, then pair neighbours. Past wins look like a small bonus in that score. See the last docs
-> update. KvK 22 is the first draw with a pre-draw power snapshot, so refit the score on it.
+> update.
+>
+> **KVK 22 SCORED 2026-12-27.** K14 drew K30, the model's number 1. All 10 pool edges right, bottom
+> edge was cut. Top 10 hit 30% (random 9%). The hidden score part is about 4%. Early KvK 23
+> forecast in `predictions/`. Needs a fresh snapshot just before about 2027-01-24, then a match pull.
 
 ---
 

@@ -25,7 +25,7 @@ def cv(X,y):
     for k in range(5):
         a=f!=k;A=X[a];b=np.linalg.solve(A.T@A+1.*np.eye(X.shape[1]),A.T@y[a]);p[~a]=X[~a]@b
     return 1-((y-p)**2).sum()/(y**2).sum()
-for v in (19,20,21):
+for v in (19,20,21,22):
     F=feats(v);F=F[F.index.isin(lp.index)];G=[]
     for lo,hi in P[str(v)]:
         q=F[(F.index>=lo)&(F.index<=hi)].dropna()

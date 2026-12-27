@@ -13,7 +13,7 @@ fs=sorted(glob.glob("data/mightpulse/kingdoms_*.csv"))
 A=pd.concat([pd.read_csv(f) for f in fs]);A.to_csv(f"{O}/power_history.csv",index=False)
 m=pd.read_csv("data/matchups.csv").sort_values(["kvk","kingdom"]);m.to_csv(f"{O}/matches.csv",index=False)
 W=A.pivot(index="kid",columns="snapshot_utc",values="gov_power").sort_index()
-g=m[m.opponent!=0].groupby("kingdom");wins=g.battle.apply(lambda t:int((t=="W").sum()));games=g.size()
+g=m[(m.opponent!=0)&m.battle.isin(["W","L"])].groupby("kingdom");wins=g.battle.apply(lambda t:int((t=="W").sum()));games=g.size()
 last=m[m.kvk==m.kvk.max()].set_index("kingdom").opponent
 json.dump(dict(snapshots=list(W.columns),last_kvk=int(m.kvk.max()),rows=[[int(k)]+[None if np.isnan(v) else round(v/1e9,2) for v in r]+[int(wins.get(k,0)),int(games.get(k,0)-wins.get(k,0)),int(last.get(k,0))] for k,r in zip(W.index,W.values)]),open(f"{O}/pool_power.json","w"),separators=(",",":"))
 P=json.load(open("data/pools_by_kvk.json"))

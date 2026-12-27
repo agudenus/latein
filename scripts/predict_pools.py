@@ -11,6 +11,7 @@ with an unknown new state entering at the bottom edge (after K115).
 Writes predictions/kvk22_pools.json.
 """
 import json
+from datetime import date
 
 P = {int(k): v for k, v in json.load(open("data/pools_by_kvk.json")).items()}
 UNITS = [(1, 115), (116, 235), (236, 417), (418, 587), (588, 758), (759, 927),
@@ -64,7 +65,7 @@ print("  if open:", case_open)
 print("  if cut :", case_cut)
 print("  last edge (1558) predicted", "open" if nxt[-1] else "cut",
       "so K1427 to K1558 does not join the young region" if not nxt[-1] else "")
-json.dump({"kvk": v, "registered": "2026-12-13", "units": UNITS,
+json.dump({"kvk": v, "registered": date.today().isoformat(), "units": UNITS,
            "bottom_edge_open_rate": f"{sum(bottom)}/{len(bottom)}",
            "pools_if_bottom_open": case_open, "pools_if_bottom_cut": case_cut,
            "certain_cuts_after": [e for e, o in zip(EDGES[1:], nxt[1:]) if not o],

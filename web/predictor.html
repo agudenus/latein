@@ -100,7 +100,7 @@ svg text{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink-2);paint-order:stro
 
 <section id="powSec" hidden>
   <h2>Saved kingdom power</h2>
-  <p class="sub">Top 100 power in billions from every saved snapshot, ranked inside the chosen range. K1 to K587 is the widest pool K14 is predicted to be in for KvK 22.</p>
+  <p class="sub">Top 100 power in billions from every saved snapshot, ranked inside the chosen range.</p>
   <div class="card">
     <div class="pick" style="margin-bottom:12px"><label for="powA">From<input id="powA" type="number" min="1" max="3000" value="1" inputmode="numeric"></label><label for="powB">To<input id="powB" type="number" min="1" max="3000" value="587" inputmode="numeric"></label></div>
     <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="powTable"></table></div>
@@ -329,8 +329,8 @@ readHash();
     [F, B] = await Promise.all([load('forecast.json'), load('backtest.json')]);
     const sm = F.snapshot && F.snapshot.match(/(\d{4}-\d{2}-\d{2})/);
     const snap = sm ? sm[1] : 'unknown';
-    $('subtitle').textContent = `KvK ${F.kvk} forecast, matchmaking 2 Jan 2027. Power snapshot ${snap}.`;
-    $('leakNote').textContent = 'The power figures are today’s snapshot. For past KvKs that leaks later growth into the backtest, so the power results there are somewhat optimistic. The record and uniform models are leak free.';
+    $('subtitle').textContent = `KvK ${F.kvk} forecast, battle date ${new Date(Date.UTC(2025, 4, 24 + 28 * (F.kvk - 1))).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'})}. Power snapshot ${snap}.`;
+    $('leakNote').textContent = 'The power figures are today’s snapshot. For past KvKs that leaks later growth into the backtest, so the power results there are somewhat optimistic. KvK 22 is the exception: its power was saved before the draw. The record and uniform models are leak free.';
     $('status').hidden = true; $('first').hidden = false; $('testSec').hidden = false;
     renderDraw();
     const vs = Object.keys(B).map(Number).sort((a, b) => a - b).filter(v => B[v].power);

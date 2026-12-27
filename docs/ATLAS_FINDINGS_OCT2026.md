@@ -340,3 +340,18 @@ What the 7% is (`score_components.py`, `score_correction.py`, power removed from
 
 `build_archive.py` saves power and all matches to data/archive/ (gitignored) and they are stored
 as private files of the Kingdom Draw artifact.
+
+## Update 2026-12-27: KvK 22, the first clean test
+
+Scores in `predictions/kvk22_scoring.md`. First draw with power saved before it (26 Dec).
+- Sort by score and pair neighbours is still the best of five candidates: fit error 0.30, random
+  within a band 0.50, others 1.4 to 2.3. But one draw's sampling error is 0.13, so it is close, not
+  exact. The band alternative is less clearly excluded than in KvK 21. Weak kingdoms again pair
+  more loosely than the model says.
+- The hidden part is smaller than thought: about 4% per kingdom instead of 7%. Median partner
+  gap is 5% of the pool (8% in KvK 21). Whether that is pre-draw power or a tighter draw cannot be
+  told apart from one KvK.
+- The 7 day gain effect vanished (r -0.46 to -0.04), as expected if it was battle damage.
+- Recent wins again look like a small bonus (last 3 KvKs r -0.18, win rate -0.12), fourth KvK in a
+  row. It explains only about 7% of the remaining gap and does not improve predictions.
+- With true pools and pre-draw power: top 1 3.7%, top 10 30.7%.
